@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  background-color: #080d18;
+  color: #eaf2f5;
+}
+
+body {
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: #34e8c4;
+  color: #080d18;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #080d18;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e2c48;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #34e8c4;
+}
+
+:focus-visible {
+  outline: 2px solid #34e8c4;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@layer components {
+  .glass {
+    @apply bg-panel/60 backdrop-blur-xl border border-line/70 shadow-glass;
+  }
+
+  .glass-hover {
+    @apply transition-all duration-300 hover:border-pulse/50 hover:shadow-glow;
+  }
+
+  .eyebrow {
+    @apply font-mono text-xs tracking-[0.28em] uppercase text-pulse/80;
+  }
+
+  .section-heading {
+    @apply font-display text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-ink;
+  }
+
+  .section-shell {
+    @apply relative mx-auto w-full max-w-6xl px-6 sm:px-8 lg:px-10 py-24 sm:py-28;
+  }
+
+  .chip {
+    @apply font-mono text-[11px] tracking-wide uppercase px-2.5 py-1 rounded-md border border-line bg-panel2/80 text-ink-muted;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-full bg-pulse px-6 py-3 font-body text-sm font-semibold text-deep transition-all duration-300 hover:bg-pulse-soft hover:shadow-glow active:scale-95;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 font-body text-sm font-semibold text-ink transition-all duration-300 hover:border-pulse/60 hover:text-pulse active:scale-95;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
