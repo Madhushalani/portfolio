@@ -72,3 +72,6 @@ database (MongoDB, PostgreSQL) by filling in the `TODO` in that file.
 - Framer Motion
 - Lucide icons
 - API routes (Node.js), ready to connect to MongoDB or PostgreSQL
+
+  updatehe ci /cd
+  
